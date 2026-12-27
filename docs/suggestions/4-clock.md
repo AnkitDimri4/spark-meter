@@ -1,14 +1,12 @@
 # 4. The clock and battery
 
-**In Figma now:** the clock and battery stay in place, and the page scrolls behind them. At the end of the page, "A thoughtful text" runs into the time and "Plan Something" runs into the battery. The app is built the same, so it does that too.
+**In Figma now:** the clock and battery stay in place, and the page scrolls behind them. At the end of the page, "A thoughtful text" runs into the time and "Plan Something" runs into the battery.
 
-**My suggestion:** keep the page's own background behind the clock and battery, and fade the page out just below them. The time stays easy to read, and the first screen looks the same as it does now.
+**In the app:** the page's own background stays behind the clock and battery, and the page fades out just below them. The time stays easy to read, and the first screen looks the same as in the design. It's `StatusBarBackdrop` in [`Backdrop.tsx`](../../src/components/Backdrop.tsx).
 
 <p align="center">
-  <img src="../note-clock.webp" width="360" alt="In Figma's preview and in the app, the buttons run into the clock and battery at the end of the page. In a demo of the suggestion the page fades out before it reaches them">
+  <img src="../note-clock.webp" width="360" alt="In Figma's preview, the buttons run into the clock and battery at the end of the page. In the app, the page fades out before it reaches them">
 </p>
-
-The fade in the clip is a demo, not in the app.
 
 ---
 

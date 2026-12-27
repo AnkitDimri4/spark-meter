@@ -19,7 +19,7 @@ The Spark Meter screen from Keefie's Figma file, built in **React Native for iOS
 ## Highlights
 
 - **Both states from the design.** Tap the mascot to switch between empty and active. The app opens on the empty one.
-- **The whole page, not only the first screen.** Scroll to reach "Explore more of Sparkeefy". The status bar and the tab bar stay in place, as in Figma's preview.
+- **The whole page, not only the first screen.** Scroll to reach "Explore more of Sparkeefy". The status bar and the tab bar stay in place, and the page fades out before it reaches the clock.
 - **Checked against Figma, part by part.** Text and icons sit within about 0.2 pt of the design ([the numbers](#compared-with-figma)).
 - **Drawn in code.** The ring, gradients, shadows, dashed outline and glass edges are drawn with Skia, not exported as pictures.
 - **Clean switching.** Both states' words and flames stay loaded, so a tap never shows a stretched word or an empty circle.
@@ -76,6 +76,8 @@ I laid the simulator's screenshots over Figma's own export, on an iPhone 16 at f
 
 **One known difference:** Figma's glass bends the photo behind Emma's name a little. Here it's only blurred.
 
+**One difference on purpose:** in Figma's preview the page runs into the clock and battery when you scroll. Here it fades out just below them ([before and after](docs/suggestions/4-clock.md)). The two screens in the design look the same with it.
+
 It was also checked by eye on the iPhone SE (3rd generation), 17 and 18 Pro Max simulators. It hasn't been run on a physical iPhone.
 
 ## Tech stack
@@ -87,6 +89,8 @@ It was also checked by eye on the iPhone SE (3rd generation), 17 and 18 Pro Max 
 | `@shopify/react-native-skia` | What React Native can't draw: angular gradients, strokes inside a shape, shadows behind a see-through fill, smoothed corners and the glass edge |
 | `expo-blur` | Only the tab bar, whose glass has to blur the page moving under it |
 | `expo-image` | The photos, the mascot, the icons and the lettering |
+| `react-native-safe-area-context` | How tall the status bar is on each iPhone |
+| `@react-native-masked-view/masked-view` | The fade under the clock, so the glow and its grain still show behind it |
 | Poppins, from `@expo-google-fonts` | The design's text font |
 
 ## Project structure
@@ -101,7 +105,8 @@ src/
 │   └── exploreMore.ts          the words at the end of the page
 ├── components/                 the parts of the screen, one file each
 │   └── skia/                   small drawing helpers
-└── theme/                      colours, type and scale
+├── theme/                      colours, type and scale
+└── types/                      types for the masked view, whose own don't fit React Native 0.88
 assets/              images, icons and lettering from the Figma file
 docs/                the pictures, the clips and a page for each suggestion
 ```
@@ -111,7 +116,7 @@ docs/                the pictures, the clips and a page for each suggestion
 
 ## My suggestions
 
-The app is built the same as the two designs in Figma. These are only ideas, and none of them is built.
+The app is built the same as the two designs in Figma. The first three are only ideas. The fourth is in the app.
 
 <table>
   <tr>
@@ -124,19 +129,19 @@ The app is built the same as the two designs in Figma. These are only ideas, and
     <td align="center"><a href="docs/suggestions/1-figma-preview.md"><img src="docs/note-space.webp" width="176" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app, the same as the design"></a></td>
     <td align="center"><a href="docs/suggestions/2-font.md"><img src="docs/note-font.webp" width="176" alt="The words in the app look the same as Figma. In a demo without the font file, 4 days falls back to a plain font"></a></td>
     <td align="center"><a href="docs/suggestions/3-ring.md"><img src="docs/note-ring.webp" width="176" alt="In the app the ring has the same fill in both states, as in Figma. In a demo of the suggestion it grows from an empty week to 7 of 7 days"></a></td>
-    <td align="center"><a href="docs/suggestions/4-clock.md"><img src="docs/note-clock.webp" width="176" alt="In Figma's preview and in the app, the buttons run into the clock and battery at the end of the page. In a demo of the suggestion the page fades out before it reaches them"></a></td>
+    <td align="center"><a href="docs/suggestions/4-clock.md"><img src="docs/note-clock.webp" width="176" alt="In Figma's preview, the buttons run into the clock and battery at the end of the page. In the app, the page fades out before it reaches them"></a></td>
   </tr>
   <tr>
     <td valign="top"><b>In Figma now</b><br>The preview opens on the "Spark Meter" label and scrolls up into empty space.</td>
     <td valign="top"><b>In Figma now</b><br>The font isn't in the file, so the app uses its exact letter shapes for the words in the design.</td>
     <td valign="top"><b>In Figma now</b><br>The ring has the same fill in both states, and so does the app.</td>
-    <td valign="top"><b>In Figma now</b><br>The page scrolls behind the clock and battery, so the buttons run into them. The app does the same.</td>
+    <td valign="top"><b>In Figma now</b><br>The page scrolls behind the clock and battery, so the buttons run into them.</td>
   </tr>
   <tr>
     <td valign="top"><b>My suggestion</b><br>Start it on the empty state, and take the leftover layers out of the frames.</td>
     <td valign="top"><b>My suggestion</b><br>Share the font file, so the title can show any number of days.</td>
     <td valign="top"><b>My suggestion</b><br>Let it grow with each day that has a spark.</td>
-    <td valign="top"><b>My suggestion</b><br>Fade the page out just under the clock, so the time and battery stay clear.</td>
+    <td valign="top"><b>In the app</b><br>The page fades out just under the clock, so the time and battery stay clear.</td>
   </tr>
   <tr>
     <td align="center"><a href="docs/suggestions/1-figma-preview.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: Figma's preview"></a></td>
@@ -146,13 +151,13 @@ The app is built the same as the two designs in Figma. These are only ideas, and
   </tr>
 </table>
 
-The "Spark Meter" label and the empty space aren't part of the two designs, so they aren't in the app. The growing ring, "4 days" and the fade under the clock are demos.
+The "Spark Meter" label and the empty space aren't part of the two designs, so they aren't in the app. The growing ring and "4 days" are demos.
 
 ## Choices worth knowing
 
 - **The space at the end of the page is kept.** The page is as long as in Figma's preview, which also keeps the last text clear of the tab bar.
 - **The glow behind the screen** is an image, because React Native has no match for Figma's noise.
-- **The status bar** is the phone's own, not a drawing of one. The page scrolls behind it, as in Figma's preview ([my suggestion](docs/suggestions/4-clock.md)).
+- **The status bar** is the phone's own, not a drawing of one. The same background sits behind it, moving with the page, so the page can fade out there without a visible edge.
 - **The scroll view is flipped twice.** iOS blurs what passes under the status bar, which wiped the grain there. React Native only turns that off for an upside-down scroll view, so its parent flips it back.
 - **Other iPhones:** everything scales with the width, and the tab bar stays at the bottom.
 - **The buttons, people and tabs** don't lead anywhere, as the design has no screens for them.
