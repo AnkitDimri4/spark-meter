@@ -12,4 +12,7 @@ The growing ring in the clip is a demo, not in the app.
 
 ---
 
-[1. Figma's preview](1-figma-preview.md) · [2. The font](2-font.md) · **3. The ring** · [Back to the project](../../README.md)
+<p align="center">
+  <a href="2-font.md" title="Previous: The Retro Vintage font"><img src="../icons/previous.svg" width="132" height="44" alt="Previous: The Retro Vintage font"></a>
+  <a href="../../README.md" title="Back to the project"><img src="../icons/home.svg" width="44" height="44" alt="Back to the project"></a>
+</p>

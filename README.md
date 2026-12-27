@@ -102,7 +102,7 @@ src/
 │   └── skia/                   small drawing helpers
 └── theme/                      colours, type and scale
 assets/              images, icons and lettering from the Figma file
-docs/                the pictures and clips in this README
+docs/                the pictures, the clips and a page for each suggestion
 ```
 
 - **One screen, two sets of data.** The states share every component. Only the title, the days with a spark and the mood change, in [`sparkMeterStates.ts`](src/screens/sparkMeterStates.ts).

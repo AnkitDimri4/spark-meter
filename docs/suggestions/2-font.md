@@ -12,4 +12,8 @@
 
 ---
 
-[1. Figma's preview](1-figma-preview.md) · **2. The font** · [3. The ring](3-ring.md) · [Back to the project](../../README.md)
+<p align="center">
+  <a href="1-figma-preview.md" title="Previous: Figma's preview"><img src="../icons/previous.svg" width="132" height="44" alt="Previous: Figma's preview"></a>
+  <a href="../../README.md" title="Back to the project"><img src="../icons/home.svg" width="44" height="44" alt="Back to the project"></a>
+  <a href="3-ring.md" title="Next: The ring"><img src="../icons/next.svg" width="132" height="44" alt="Next: The ring"></a>
+</p>
