@@ -37,9 +37,13 @@ The iPhone 16 simulator: Home Screen, Expo Go, empty state, active state, the en
 
 ## Screenshots
 
-| Empty | Active | End of the page |
-|:---:|:---:|:---:|
-| <img src="docs/empty.jpg" width="240" alt="The empty state"> | <img src="docs/active.jpg" width="240" alt="The active state"> | <img src="docs/scrolled.jpg" width="240" alt="The page scrolled to its end"> |
+The empty state, the active state, and the end of the page.
+
+<p align="center">
+  <img src="docs/empty.jpg" width="240" alt="The empty state">
+  <img src="docs/active.jpg" width="240" alt="The active state">
+  <img src="docs/scrolled.jpg" width="240" alt="The page scrolled to its end">
+</p>
 
 ## Run it
 
@@ -109,18 +113,18 @@ docs/                the pictures in this README
 | | In Figma | In this app | My suggestion |
 |---|---|---|---|
 | **First screen** | Preview opens on the "Spark Meter" label alone, because the file has no start point | Opens on the empty state | Set the empty state as the start point |
-| **Above the title** | Both states scroll up into empty space, because leftover layers (a "COLOR PALATTE" title and nine screenshots) sit above and to the right of each frame | Starts at the title, where the frame does | Move those layers out of the frames |
+| **Above the title** | Both states scroll up into empty space, because leftover layers (a "COLOR PALATTE" title and nine screenshots) sit outside each frame | Starts at the title, where the frame does | Take those layers out of the frames |
 | **Empty to active** | Nothing links the two designs, so the arrow keys move between them | Tap the mascot | In the full app, let the week's sparks decide |
 | **Retro Vintage font** | Used for "3 days", "Start Showing Up", "Great !", "Dry" and "Sparkeefy", but not included in the file | The letter shapes Figma exports, so only those words | Share the font file: [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text and the title can show any number of days |
 | **The ring** | Filled the same in both states (46.6%) | The same as Figma | Let it grow with each day that has a spark. 3 of 7 days is 42.9%, close to the active design, and an empty week has an empty ring. [`SparkRing`](src/components/SparkRing.tsx) already takes a `progress` from 0 to 1 |
 
-The same points as short clips:
+The same points as short clips: the preview and the app, the font, and the ring. The growing ring and "4 days" come from a demo copy, not from this code.
 
-| 1. Figma, its preview, and the app | 2. The Retro Vintage font | 3. The ring |
-|:---:|:---:|:---:|
-| <img src="docs/note-space.webp" width="270" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app opening at the title"> | <img src="docs/note-font.webp" width="270" alt="The words in the design look the same as Figma. Without the font file, 4 days falls back to a plain font"> | <img src="docs/note-ring.webp" width="270" alt="Now the ring has the same fill in both states. In the suggestion it grows from an empty week to 7 of 7 days"> |
-
-The growing ring and "4 days" come from a demo copy, not from this code.
+<p align="center">
+  <img src="docs/note-space.webp" width="250" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app opening at the title">
+  <img src="docs/note-font.webp" width="250" alt="The words in the design look the same as Figma. Without the font file, 4 days falls back to a plain font">
+  <img src="docs/note-ring.webp" width="250" alt="Now the ring has the same fill in both states. In the suggestion it grows from an empty week to 7 of 7 days">
+</p>
 
 ## Choices worth knowing
 
