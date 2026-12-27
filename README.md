@@ -1,0 +1,130 @@
+<div align="center">
+
+# Spark Meter
+
+The Spark Meter screen from Keefie's Figma file, built in **React Native for iOS**, in its empty and active states.
+
+[![Checks](https://github.com/AnkitDimri4/spark-meter/actions/workflows/checks.yml/badge.svg)](https://github.com/AnkitDimri4/spark-meter/actions/workflows/checks.yml)
+[![React Native](https://img.shields.io/badge/React_Native-0.88-149ECA?logo=react&logoColor=white)](https://reactnative.dev)
+[![Expo](https://img.shields.io/badge/Expo_SDK-58-000020?logo=expo&logoColor=white)](https://expo.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Skia](https://img.shields.io/badge/React_Native_Skia-2.14-6D28D9)](https://shopify.github.io/react-native-skia/)
+
+<img src="docs/banner.jpg" alt="The Spark Meter screen on two phones: the empty state and the active state" width="880">
+
+</div>
+
+---
+
+## Highlights
+
+- **Both states from the design.** Tap the mascot to switch between empty and active. The app opens on the empty one.
+- **The whole page, not only the first screen.** Scroll to reach "Explore more of Sparkeefy". The status bar and the tab bar stay in place, as in Figma's preview.
+- **Checked against Figma, part by part.** Text and icons sit within about 0.2 pt of the design ([the numbers](#compared-with-figma)).
+- **Drawn in code.** The ring, gradients, shadows, dashed outline and glass edges are drawn with Skia, not exported as pictures.
+- **Clean switching.** Both states' words and flames stay loaded, so a tap never shows a stretched word or an empty circle.
+- **Labelled for VoiceOver.** The title, each day, the mood line and every button have a spoken name.
+
+## Screenshots
+
+| Empty | Active | End of the page | Moving |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/empty.jpg" width="200" alt="The empty state"> | <img src="docs/active.jpg" width="200" alt="The active state"> | <img src="docs/scrolled.jpg" width="200" alt="The page scrolled to its end"> | <img src="docs/demo.webp" width="200" alt="Switching state and scrolling the page"> |
+
+## Run it
+
+You need Node 22.13 or newer, and Xcode with an iOS simulator.
+
+```bash
+git clone https://github.com/AnkitDimri4/spark-meter.git
+cd spark-meter
+npm install
+npm run ios
+```
+
+It opens in Expo Go, so there's no native build to wait for. To compare it with the design, use an iPhone 15 or 16: that's the size of the Figma frame. The blue gear that may show in the corner is Expo Go's own button, not part of the app.
+
+## Compared with Figma
+
+I laid the simulator's screenshots over Figma's own export, on an iPhone 16 at full size. This is the average difference in colour per pixel, where 0 is identical and 255 is black against white.
+
+| Part | Empty | Active |
+|---|:---:|:---:|
+| **Whole screen** | **2.2** | **2.3** |
+| Title | 1.2 | 1.2 |
+| Week strip | 1.8 | 2.2 |
+| Mood line | 3.9 | 3.5 |
+| Ring and mascot | 1.9 | 1.9 |
+| Buttons | 2.2 | 2.3 |
+| Emma | 4.7 | 4.7 |
+| Jensen, Jake and the add button | 1.4 to 1.9 | 1.4 to 1.9 |
+| Tab bar | 2.1 | 2.1 |
+
+**One known difference:** Figma's glass bends the photo behind Emma's name a little. Here it's only blurred.
+
+It was also checked by eye on the iPhone SE (3rd generation), 17 and 18 Pro Max simulators. It hasn't been run on a physical iPhone.
+
+## Tech stack
+
+| What | Why |
+|---|---|
+| React Native 0.88, React 19, Expo SDK 58 | The app, running in Expo Go |
+| TypeScript, strict | Types for the states, the days and the words |
+| `@shopify/react-native-skia` | What React Native can't draw: angular gradients, strokes inside a shape, shadows behind a see-through fill, smoothed corners and the glass edge |
+| `expo-blur` | Only the tab bar, whose glass has to blur the page moving under it |
+| `expo-image` | The photos, the mascot, the icons and the lettering |
+| Poppins, from `@expo-google-fonts` | The design's text font |
+
+## Project structure
+
+```
+App.tsx              loads the fonts, then shows the screen
+src/
+├── screens/
+│   ├── SparkMeterScreen.tsx    the screen and its scrolling page
+│   ├── sparkMeterStates.ts     what changes between empty and active
+│   └── people.ts               the people in the row
+├── components/                 the parts of the screen, one file each
+│   └── skia/                   small drawing helpers
+└── theme/                      colours, type and scale
+assets/              images, icons and lettering from the Figma file
+docs/                the pictures in this README
+```
+
+- **One screen, two sets of data.** The states share every component. Only the title, the days with a spark and the mood change, in [`sparkMeterStates.ts`](src/screens/sparkMeterStates.ts).
+- **Sizes are Figma's own numbers.** `s(24)` means 24 in Figma, scaled to the width of the phone, so any value can be checked against the file.
+
+## Choices worth knowing
+
+- **The space above the title in Figma's preview isn't part of the screen.** The preview can be scrolled up into an empty area, because leftover reference layers (a "COLOR PALATTE" title and nine screenshots) sit above and to the right of the frame. The app starts at the title, where the frame does.
+- **The space at the end of the page is kept.** The page is as long as in Figma's preview, which also keeps the last text clear of the tab bar.
+- **Retro Vintage** ("3 days", "Start Showing Up", "Great !", "Dry", "Sparkeefy") isn't included in the design, so those words are the letter shapes Figma exports. With the font file, [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text.
+- **The glow behind the screen** is an image, because React Native has no match for Figma's noise.
+- **The ring** is filled the same in both states, as in the design. It takes a `progress` from 0 to 1.
+- **The status bar** is the phone's own, not a drawing of one.
+- **The scroll view is flipped twice.** iOS blurs what passes under the status bar, which wiped the grain there. React Native only turns that off for an upside-down scroll view, so its parent flips it back.
+- **Other iPhones:** everything scales with the width, and the tab bar stays at the bottom.
+- **The buttons, people and tabs** don't lead anywhere, as the design has no screens for them.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+```
+
+GitHub runs both on every push, and builds the iOS bundle too ([`checks.yml`](.github/workflows/checks.yml)).
+
+## Author
+
+**Ankit Dimri** · Full-Stack Software Engineer · Dehradun, India
+
+[![GitHub](https://img.shields.io/badge/GitHub-AnkitDimri4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AnkitDimri4)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ankit--dimri-0A66C2?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYy0xLjE0NCAwLTIuMDYzLS45MjYtMi4wNjMtMi4wNjUgMC0xLjEzOC45Mi0yLjA2MyAyLjA2My0yLjA2MyAxLjE0IDAgMi4wNjQuOTI1IDIuMDY0IDIuMDYzIDAgMS4xMzktLjkyNSAyLjA2NS0yLjA2NCAyLjA2NXptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAwaC4wMDN6Ii8%2BPC9zdmc%2B)](https://www.linkedin.com/in/ankit-dimri-a6ab98263)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Open-6D28D9?style=for-the-badge)](https://portfolio-nine-orcin-33.vercel.app/)
+
+---
+
+<div align="center">
+  The design, photos and lettering come from Keefie's Figma file and aren't free to reuse.
+</div>
