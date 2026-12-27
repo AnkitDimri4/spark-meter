@@ -115,39 +115,44 @@ The app is built the same as the two designs in Figma. These are only ideas, and
 
 <table>
   <tr>
-    <th width="33%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;Figma's&nbsp;preview&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
-    <th width="33%">&nbsp;&nbsp;2.&nbsp;Retro&nbsp;Vintage&nbsp;font&nbsp;&nbsp;</th>
-    <th width="33%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.&nbsp;The&nbsp;ring&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th width="25%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;Figma's&nbsp;preview&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th width="25%">&nbsp;&nbsp;2.&nbsp;Retro&nbsp;Vintage&nbsp;font&nbsp;&nbsp;</th>
+    <th width="25%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.&nbsp;The&nbsp;ring&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th width="25%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4.&nbsp;The&nbsp;clock&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
   </tr>
   <tr>
-    <td align="center"><a href="docs/suggestions/1-figma-preview.md"><img src="docs/note-space.webp" width="250" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app, the same as the design"></a></td>
-    <td align="center"><a href="docs/suggestions/2-font.md"><img src="docs/note-font.webp" width="250" alt="The words in the app look the same as Figma. In a demo without the font file, 4 days falls back to a plain font"></a></td>
-    <td align="center"><a href="docs/suggestions/3-ring.md"><img src="docs/note-ring.webp" width="250" alt="In the app the ring has the same fill in both states, as in Figma. In a demo of the suggestion it grows from an empty week to 7 of 7 days"></a></td>
+    <td align="center"><a href="docs/suggestions/1-figma-preview.md"><img src="docs/note-space.webp" width="176" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app, the same as the design"></a></td>
+    <td align="center"><a href="docs/suggestions/2-font.md"><img src="docs/note-font.webp" width="176" alt="The words in the app look the same as Figma. In a demo without the font file, 4 days falls back to a plain font"></a></td>
+    <td align="center"><a href="docs/suggestions/3-ring.md"><img src="docs/note-ring.webp" width="176" alt="In the app the ring has the same fill in both states, as in Figma. In a demo of the suggestion it grows from an empty week to 7 of 7 days"></a></td>
+    <td align="center"><a href="docs/suggestions/4-clock.md"><img src="docs/note-clock.webp" width="176" alt="In Figma's preview and in the app, the buttons run into the clock and battery at the end of the page. In a demo of the suggestion the page fades out before it reaches them"></a></td>
   </tr>
   <tr>
     <td valign="top"><b>In Figma now</b><br>The preview opens on the "Spark Meter" label and scrolls up into empty space.</td>
     <td valign="top"><b>In Figma now</b><br>The font isn't in the file, so the app uses its exact letter shapes for the words in the design.</td>
     <td valign="top"><b>In Figma now</b><br>The ring has the same fill in both states, and so does the app.</td>
+    <td valign="top"><b>In Figma now</b><br>The page scrolls behind the clock and battery, so the buttons run into them. The app does the same.</td>
   </tr>
   <tr>
     <td valign="top"><b>My suggestion</b><br>Start it on the empty state, and take the leftover layers out of the frames.</td>
     <td valign="top"><b>My suggestion</b><br>Share the font file, so the title can show any number of days.</td>
     <td valign="top"><b>My suggestion</b><br>Let it grow with each day that has a spark.</td>
+    <td valign="top"><b>My suggestion</b><br>Fade the page out just under the clock, so the time and battery stay clear.</td>
   </tr>
   <tr>
     <td align="center"><a href="docs/suggestions/1-figma-preview.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: Figma's preview"></a></td>
     <td align="center"><a href="docs/suggestions/2-font.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: Retro Vintage font"></a></td>
     <td align="center"><a href="docs/suggestions/3-ring.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: The ring"></a></td>
+    <td align="center"><a href="docs/suggestions/4-clock.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: The clock and battery"></a></td>
   </tr>
 </table>
 
-The "Spark Meter" label and the empty space aren't part of the two designs, so they aren't in the app. The growing ring and "4 days" in the clips are demos.
+The "Spark Meter" label and the empty space aren't part of the two designs, so they aren't in the app. The growing ring, "4 days" and the fade under the clock are demos.
 
 ## Choices worth knowing
 
 - **The space at the end of the page is kept.** The page is as long as in Figma's preview, which also keeps the last text clear of the tab bar.
 - **The glow behind the screen** is an image, because React Native has no match for Figma's noise.
-- **The status bar** is the phone's own, not a drawing of one.
+- **The status bar** is the phone's own, not a drawing of one. The page scrolls behind it, as in Figma's preview ([my suggestion](docs/suggestions/4-clock.md)).
 - **The scroll view is flipped twice.** iOS blurs what passes under the status bar, which wiped the grain there. React Native only turns that off for an upside-down scroll view, so its parent flips it back.
 - **Other iPhones:** everything scales with the width, and the tab bar stays at the bottom.
 - **The buttons, people and tabs** don't lead anywhere, as the design has no screens for them.
