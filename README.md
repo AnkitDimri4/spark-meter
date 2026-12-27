@@ -106,6 +106,12 @@ docs/                the pictures in this README
 
 ## Choices worth knowing
 
+Three of them as short clips. The growing ring and "4 days" come from a demo copy, not from this code.
+
+| Space above the title | The Retro Vintage font | The ring: a suggestion |
+|:---:|:---:|:---:|
+| <img src="docs/note-space.webp" width="270" alt="Figma's preview scrolls up into empty space, while the app stays at the title"> | <img src="docs/note-font.webp" width="270" alt="The words in the design look the same as Figma. Without the font file, 4 days falls back to a plain font"> | <img src="docs/note-ring.webp" width="270" alt="Now the ring has the same fill in both states. In the suggestion it grows from an empty week to 7 of 7 days"> |
+
 - **The space above the title in Figma's preview isn't part of the screen.** The preview can be scrolled up into an empty area, because leftover reference layers (a "COLOR PALATTE" title and nine screenshots) sit above and to the right of the frame. The app starts at the title, where the frame does.
 - **The space at the end of the page is kept.** The page is as long as in Figma's preview, which also keeps the last text clear of the tab bar.
 - **Retro Vintage** ("3 days", "Start Showing Up", "Great !", "Dry", "Sparkeefy") isn't included in the design, so those words are the letter shapes Figma exports. With the font file, [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text.
