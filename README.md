@@ -100,7 +100,7 @@ docs/                the pictures in this README
 - **The space at the end of the page is kept.** The page is as long as in Figma's preview, which also keeps the last text clear of the tab bar.
 - **Retro Vintage** ("3 days", "Start Showing Up", "Great !", "Dry", "Sparkeefy") isn't included in the design, so those words are the letter shapes Figma exports. With the font file, [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text.
 - **The glow behind the screen** is an image, because React Native has no match for Figma's noise.
-- **The ring** is filled the same in both states, as in the design. It takes a `progress` from 0 to 1.
+- **The ring** is filled the same in both states (46.6%), because that's how Figma draws it. It would make more sense for it to grow with each day that has a spark: 3 of 7 days is 42.9%, close to the active design, and an empty week would have an empty ring. [`SparkRing`](src/components/SparkRing.tsx) already takes a `progress` from 0 to 1, so it's a small change once the design confirms it.
 - **The status bar** is the phone's own, not a drawing of one.
 - **The scroll view is flipped twice.** iOS blurs what passes under the status bar, which wiped the grain there. React Native only turns that off for an upside-down scroll view, so its parent flips it back.
 - **Other iPhones:** everything scales with the width, and the tab bar stays at the bottom.
