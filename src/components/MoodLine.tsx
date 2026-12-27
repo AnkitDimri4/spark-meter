@@ -11,22 +11,27 @@ export type Mood = {
   loose?: string;
   word: Word;
   height: number;
+  /** How far the line sits from the middle in the design. */
+  shift: number;
 };
 
-export function MoodLine({ label, text, loose, word, height }: Mood) {
+export function MoodLine({ label, text, loose, word, height, shift }: Mood) {
   return (
-    <View accessible accessibilityLabel={label} style={[styles.line, { height: s(height) }]}>
+    <View accessible accessibilityLabel={label} style={[styles.line, { height: s(height), transform: [{ translateX: s(shift) }] }]}>
       <Text allowFontScaling={false} style={[type.mood, styles.text]}>
         {text}
         {loose ? <Text style={styles.loose}>{loose}</Text> : null}
       </Text>
-      <Lettering word={word} />
+      <View style={styles.word}>
+        <Lettering word={word} />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  line: { flexDirection: 'row', alignItems: 'flex-end', gap: s(2.43), paddingLeft: s(0.5) },
+  line: { flexDirection: 'row', alignItems: 'flex-end', gap: s(2.43) },
   text: { transform: [{ translateY: s(-1) }] },
+  word: { transform: [{ translateY: s(-0.2) }] },
   loose: { letterSpacing: 0 },
 });

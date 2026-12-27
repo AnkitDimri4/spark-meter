@@ -121,5 +121,12 @@ const styles = StyleSheet.create({
   },
   daySpark: { backgroundColor: colors.sparkFill, borderColor: colors.sparkOutline },
   // The picture is larger than the flame, to leave room for its glow.
-  flame: { position: 'absolute', left: s(3.404), top: s(-2.081), width: s(20.023), height: s(29.539) },
+  flame: {
+    position: 'absolute',
+    left: s(3.404),
+    top: s(-2.081),
+    width: s(20.023),
+    height: s(29.539),
+    transform: [{ translateX: s(0.21) }],
+  },
 });

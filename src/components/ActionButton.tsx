@@ -13,12 +13,14 @@ const variants = {
   message: {
     icon: require('../../assets/icons/chat.svg'),
     iconSize: 22.262,
+    iconShift: -0.35,
     height: 42.004,
     fill: { positions: [0, 0.538, 1], colors: ['#DFC9FF', '#2E0073', '#FFFFFF'] },
   },
   plan: {
     icon: require('../../assets/icons/gift.svg'),
     iconSize: 20.353,
+    iconShift: 0,
     height: 40.095,
     fill: { positions: [0, 0.344, 0.553, 1], colors: ['#DFC9FF', '#643AA3', '#3E0E87', '#FFFFFF'] },
   },
@@ -29,7 +31,7 @@ const WIDTH = 164.184;
 type Props = { variant: keyof typeof variants; label: string; onPress?: () => void };
 
 export function ActionButton({ variant, label, onPress }: Props) {
-  const { icon, iconSize, height, fill } = variants[variant];
+  const { icon, iconSize, iconShift, height, fill } = variants[variant];
   const box = { width: WIDTH, height, radius: height / 2 };
 
   return (
@@ -51,7 +53,10 @@ export function ActionButton({ variant, label, onPress }: Props) {
         </RoundedRect>
         <InnerStroke box={box} width={1} opacity={0.6} />
       </Artwork>
-      <Image source={icon} style={{ width: s(iconSize), height: s(iconSize) }} />
+      <Image
+        source={icon}
+        style={{ width: s(iconSize), height: s(iconSize), transform: [{ translateX: s(iconShift) }] }}
+      />
       <Text allowFontScaling={false} style={[type.button, styles.label]}>
         {label}
       </Text>
