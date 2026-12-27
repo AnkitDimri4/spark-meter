@@ -102,29 +102,27 @@ src/
 │   └── skia/                   small drawing helpers
 └── theme/                      colours, type and scale
 assets/              images, icons and lettering from the Figma file
-docs/                the pictures in this README
+docs/                the pictures and clips in this README
 ```
 
 - **One screen, two sets of data.** The states share every component. Only the title, the days with a spark and the mood change, in [`sparkMeterStates.ts`](src/screens/sparkMeterStates.ts).
 - **Sizes are Figma's own numbers.** `s(24)` means 24 in Figma, scaled to the width of the phone, so any value can be checked against the file.
 
-## What Figma shows, and what I built
+## My suggestions
 
-| | In Figma | In this app | My suggestion |
-|---|---|---|---|
-| **First screen** | Preview opens on the "Spark Meter" label alone, because the file has no start point | Opens on the empty state | Set the empty state as the start point |
-| **Above the title** | Both states scroll up into empty space, because leftover layers (a "COLOR PALATTE" title and nine screenshots) sit outside each frame | Starts at the title, where the frame does | Take those layers out of the frames |
-| **Empty to active** | Nothing links the two designs, so the arrow keys move between them | Tap the mascot | In the full app, let the week's sparks decide |
-| **Retro Vintage font** | Used for "3 days", "Start Showing Up", "Great !", "Dry" and "Sparkeefy", but not included in the file | The letter shapes Figma exports, so only those words | Share the font file: [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text and the title can show any number of days |
-| **The ring** | Filled the same in both states (46.6%) | The same as Figma | Let it grow with each day that has a spark. 3 of 7 days is 42.9%, close to the active design, and an empty week has an empty ring. [`SparkRing`](src/components/SparkRing.tsx) already takes a `progress` from 0 to 1 |
+The app is built the same as the two designs in Figma. These are only suggestions, and none of them is built. Each one has a page with its clip.
 
-The same points as short clips: the preview and the app, the font, and the ring. The growing ring and "4 days" come from a demo copy, not from this code.
+1. **[Figma's preview](docs/suggestions/1-figma-preview.md):** start it on the empty state, and take the leftover layers out of the frames. Now it opens on the "Spark Meter" label and scrolls up into empty space. Neither is part of the two designs, so they aren't in the app.
+2. **[The Retro Vintage font](docs/suggestions/2-font.md):** share the font file, so the title can show any number of days. Now the app uses the exact letter shapes from Figma, which only cover the words in the design.
+3. **[The ring](docs/suggestions/3-ring.md):** let it grow with each day that has a spark. Now it has the same fill in both states, as in Figma.
 
 <p align="center">
-  <img src="docs/note-space.webp" width="250" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app opening at the title">
-  <img src="docs/note-font.webp" width="250" alt="The words in the design look the same as Figma. Without the font file, 4 days falls back to a plain font">
-  <img src="docs/note-ring.webp" width="250" alt="Now the ring has the same fill in both states. In the suggestion it grows from an empty week to 7 of 7 days">
+  <a href="docs/suggestions/1-figma-preview.md"><img src="docs/note-space.webp" width="250" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app, the same as the design"></a>
+  <a href="docs/suggestions/2-font.md"><img src="docs/note-font.webp" width="250" alt="The words in the app look the same as Figma. In a demo without the font file, 4 days falls back to a plain font"></a>
+  <a href="docs/suggestions/3-ring.md"><img src="docs/note-ring.webp" width="250" alt="In the app the ring has the same fill in both states, as in Figma. In a demo of the suggestion it grows from an empty week to 7 of 7 days"></a>
 </p>
+
+The growing ring and "4 days" in the clips are demos, not in the app.
 
 ## Choices worth knowing
 
