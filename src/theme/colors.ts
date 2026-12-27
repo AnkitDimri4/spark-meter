@@ -1,6 +1,7 @@
 export const colors = {
   background: '#160038',
   white: '#FFFFFF',
+  black: '#000000',
   textMuted: 'rgba(255, 255, 255, 0.7)',
   textDim: 'rgba(255, 255, 255, 0.6)',
   textFaint: 'rgba(255, 255, 255, 0.4)',
@@ -17,4 +18,8 @@ export const colors = {
   photoEmpty: '#C1C1C1',
   photoDim: 'rgba(0, 0, 0, 0.5)',
   tabActive: '#EADDFF',
+
+  tickEdge: '#265C00',
+  tickRing: '#69FF00',
+  tickGlow: '#CDFFAA',
 } as const;

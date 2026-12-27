@@ -1,4 +1,5 @@
 import { LinearGradient, RoundedRect } from '@shopify/react-native-skia';
+import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -17,17 +18,22 @@ const tabs = [
   { name: 'Spark', icon: require('../../assets/icons/spark.svg'), x: 192, width: 19.28, height: 29.34, iconTop: 7 },
 ] as const;
 
-/** 15% grey in the design. It's stronger at the top as the glass there also blurs, and so evens out, the sheet behind. */
+/**
+ * Figma's glass is a blur under 15% grey. iOS's blur brings most of that grey itself, so this only adds
+ * the rest: together they match the design both over the bright sheet and over the dark background.
+ */
 const glass = {
-  positions: [0, 0.2, 0.7, 1],
-  colors: ['rgba(38, 38, 38, 0.24)', 'rgba(38, 38, 38, 0.17)', 'rgba(38, 38, 38, 0.14)', 'rgba(38, 38, 38, 0.07)'],
+  positions: [0, 0.2, 0.6, 1],
+  colors: ['rgba(0, 0, 0, 0.125)', 'rgba(0, 0, 0, 0.09)', 'rgba(0, 0, 0, 0.066)', 'rgba(0, 0, 0, 0.035)'],
 };
 
 type TabName = (typeof tabs)[number]['name'];
 
+/** Stays in place while the page scrolls under it. */
 export function TabBar({ selected }: { selected: TabName }) {
   return (
     <View accessibilityRole="tablist" style={styles.bar}>
+      <BlurView intensity={20} tint="systemUltraThinMaterialDark" style={styles.glass} />
       <Artwork {...BAR} bleed={8}>
         <DropShadows box={BAR} shadows={[{ x: 0, y: 3, blur: 4, color: 'rgba(0, 0, 0, 0.3)' }]} />
         <RoundedRect x={0} y={0} width={BAR.width} height={BAR.height} r={BAR.radius}>
@@ -52,6 +58,7 @@ export function TabBar({ selected }: { selected: TabName }) {
 
 const styles = StyleSheet.create({
   bar: { width: s(BAR.width), height: s(BAR.height) },
+  glass: { ...StyleSheet.absoluteFill, borderRadius: s(BAR.radius), overflow: 'hidden' },
   tab: { position: 'absolute', top: s(10), width: s(88), height: s(44), borderRadius: s(22), alignItems: 'center' },
   tabSelected: { backgroundColor: colors.tabActive },
 });

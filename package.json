@@ -6,6 +6,7 @@
     "@expo-google-fonts/poppins": "^0.4.1",
     "@shopify/react-native-skia": "2.14.0",
     "expo": "~58.1.5",
+    "expo-blur": "~58.0.7",
     "expo-font": "~58.0.12",
     "expo-image": "~58.0.19",
     "expo-splash-screen": "~58.0.16",

@@ -10,6 +10,7 @@ const words = {
   threeDays: { source: require('../../assets/lettering/three-days.svg'), width: 80, height: 45 },
   startShowingUp: { source: require('../../assets/lettering/start-showing-up.svg'), width: 231, height: 69 },
   great: { source: require('../../assets/lettering/great.svg'), width: 48, height: 23 },
+  sparkeefy: { source: require('../../assets/lettering/sparkeefy.svg'), width: 65, height: 20 },
   dry: { source: require('../../assets/lettering/dry.svg'), width: 28.5, height: 22 },
 } as const;
 

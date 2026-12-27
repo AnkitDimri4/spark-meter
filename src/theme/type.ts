@@ -12,7 +12,7 @@ export const fonts = {
 
 /**
  * `tracking` is letter spacing in percent of the size, as Figma shows it.
- * There's no line height, because every text is one line: with less than the font's own, iOS moves it up.
+ * Text on one line has no line height: with less than the font's own, iOS moves it up.
  */
 function text(fontFamily: string, size: number, tracking: number, color: string): TextStyle {
   return {
@@ -30,4 +30,6 @@ export const type = {
   button: text(fonts.medium, 12.986, -5, colors.white),
   selectedName: text(fonts.medium, 14.585, -3, colors.white),
   name: text(fonts.medium, 12, -3, colors.textDim),
+  title: text(fonts.medium, 17.768, -5, colors.white),
+  body: { ...text(fonts.regular, 11.85, -5, colors.textDim), lineHeight: s(18) },
 } as const;
