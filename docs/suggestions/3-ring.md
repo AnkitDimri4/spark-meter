@@ -15,4 +15,5 @@ The growing ring in the clip is a demo, not in the app.
 <p align="center">
   <a href="2-font.md" title="Previous: The Retro Vintage font"><img src="../icons/previous.svg" width="132" height="44" alt="Previous: The Retro Vintage font"></a>
   <a href="../../README.md" title="Back to the project"><img src="../icons/home.svg" width="44" height="44" alt="Back to the project"></a>
+  <a href="4-clock.md" title="Next: The clock and battery"><img src="../icons/next.svg" width="132" height="44" alt="Next: The clock and battery"></a>
 </p>
