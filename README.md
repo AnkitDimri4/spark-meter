@@ -42,7 +42,7 @@ npm install
 npm run ios
 ```
 
-It opens in Expo Go, so there's no native build to wait for. To compare it with the design, use an iPhone 15 or 16: that's the size of the Figma frame.
+It opens in Expo Go, so there's no native build to wait for. To compare it with the design, use an iPhone 15 or 16: that's the size of the Figma frame. The blue gear that may show in the corner is Expo Go's own button, not part of the app.
 
 ## Compared with Figma
 
