@@ -6,7 +6,7 @@ import { s } from '../../theme/scale';
 type Props = {
   width: number;
   height: number;
-  /** Extra room on every side, for shadows that spill out of the box. */
+  /** Extra room on every side: for shadows that spill out, or so rounding to whole pixels can't cut an edge. */
   bleed?: number;
   children: ReactNode;
 };

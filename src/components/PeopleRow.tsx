@@ -146,7 +146,7 @@ function AddPerson() {
       accessibilityLabel="Add someone"
       style={({ pressed }) => [styles.add, pressed && styles.pressed]}
     >
-      <Artwork {...ADD}>
+      <Artwork {...ADD} bleed={1}>
         <Circle c={{ x: ADD.radius, y: ADD.radius }} r={ADD.radius} opacity={0.41}>
           <LinearGradient
             start={GRADIENT_START}

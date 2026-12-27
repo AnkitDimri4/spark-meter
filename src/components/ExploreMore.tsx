@@ -43,7 +43,7 @@ const rings = [
 function Tick() {
   return (
     <View style={styles.tick}>
-      <Artwork {...TICK}>
+      <Artwork {...TICK} bleed={1}>
         {rings.map(({ radius, color }) => (
           <Circle key={color} cx={TICK.width / 2} cy={TICK.height / 2} r={radius} color={color} />
         ))}
