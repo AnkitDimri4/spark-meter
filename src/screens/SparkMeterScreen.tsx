@@ -36,7 +36,7 @@ export function SparkMeterScreen() {
             accessibilityLabel={title.label}
             style={[styles.title, { left: s(title.left), top: s(title.top) }]}
           >
-            <Lettering word={title.word} />
+            <Lettering word={title.word} options={[empty.title.word, active.title.word]} />
           </View>
           <Text allowFontScaling={false} style={[type.caption, styles.caption]}>
             This Week
@@ -98,6 +98,7 @@ function Page({ children }: { children: ReactNode }) {
   );
 }
 
+/** Where the page ends in Figma's preview. */
 const PAGE_HEIGHT = 1376.55;
 const SHEET = { width: 388, height: 337, radius: 48 };
 

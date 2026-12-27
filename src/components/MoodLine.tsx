@@ -23,7 +23,7 @@ export function MoodLine({ label, text, loose, word, height, shift }: Mood) {
         {loose ? <Text style={styles.loose}>{loose}</Text> : null}
       </Text>
       <View style={styles.word}>
-        <Lettering word={word} />
+        <Lettering word={word} options={['dry', 'great']} />
       </View>
     </View>
   );

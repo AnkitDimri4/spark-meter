@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { StyleSheet, View } from 'react-native';
 
 import { s } from '../theme/scale';
 
@@ -16,8 +17,30 @@ const words = {
 
 export type Word = keyof typeof words;
 
-export function Lettering({ word }: { word: Word }) {
-  const { source, width, height } = words[word];
+type Props = {
+  word: Word;
+  /** Every word this one can change to. They stay loaded, so a change never shows a stretched or missing word. */
+  options?: readonly Word[];
+};
 
-  return <Image source={source} style={{ width: s(width), height: s(height) }} contentFit="fill" />;
+export function Lettering({ word, options = [word] }: Props) {
+  return (
+    <View style={sizeOf(word)}>
+      {options.map((option) => (
+        <Image
+          key={option}
+          source={words[option].source}
+          style={[styles.word, sizeOf(option), option !== word && styles.hidden]}
+          contentFit="fill"
+        />
+      ))}
+    </View>
+  );
 }
+
+const sizeOf = (word: Word) => ({ width: s(words[word].width), height: s(words[word].height) });
+
+const styles = StyleSheet.create({
+  word: { position: 'absolute' },
+  hidden: { opacity: 0 },
+});

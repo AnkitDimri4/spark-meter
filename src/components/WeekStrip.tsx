@@ -47,9 +47,13 @@ function Day({ short, name, shift, hasSpark }: DayProps) {
       accessibilityLabel={`${name}, ${hasSpark ? 'spark' : 'no spark'}`}
       style={[styles.day, hasSpark && styles.daySpark]}
     >
-      {hasSpark ? (
-        <Image source={require('../../assets/images/day-flame.png')} style={styles.flame} contentFit="fill" />
-      ) : (
+      {/* Always there, so the flame is already loaded when the day gets its spark. */}
+      <Image
+        source={require('../../assets/images/day-flame.png')}
+        style={[styles.flame, !hasSpark && styles.hidden]}
+        contentFit="fill"
+      />
+      {hasSpark ? null : (
         <Text
           allowFontScaling={false}
           style={[type.day, { transform: [{ translateX: s(shift.x) }, { translateY: s(shift.y) }] }]}
@@ -129,4 +133,5 @@ const styles = StyleSheet.create({
     height: s(29.539),
     transform: [{ translateX: s(0.21) }],
   },
+  hidden: { opacity: 0 },
 });
