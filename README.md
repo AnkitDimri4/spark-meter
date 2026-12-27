@@ -25,11 +25,21 @@ The Spark Meter screen from Keefie's Figma file, built in **React Native for iOS
 - **Clean switching.** Both states' words and flames stay loaded, so a tap never shows a stretched word or an empty circle.
 - **Labelled for VoiceOver.** The title, each day, the mood line and every button have a spoken name.
 
+## See it running
+
+<div align="center">
+
+<img src="docs/recording.webp" width="340" alt="The app on the iPhone 16 simulator: opened from Expo Go in the empty state, switched to active, scrolled to the end and back">
+
+The iPhone 16 simulator: Home Screen, Expo Go, empty state, active state, the end of the page and back.
+
+</div>
+
 ## Screenshots
 
-| Empty | Active | End of the page | Moving |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/empty.jpg" width="200" alt="The empty state"> | <img src="docs/active.jpg" width="200" alt="The active state"> | <img src="docs/scrolled.jpg" width="200" alt="The page scrolled to its end"> | <img src="docs/demo.webp" width="200" alt="Switching state and scrolling the page"> |
+| Empty | Active | End of the page |
+|:---:|:---:|:---:|
+| <img src="docs/empty.jpg" width="240" alt="The empty state"> | <img src="docs/active.jpg" width="240" alt="The active state"> | <img src="docs/scrolled.jpg" width="240" alt="The page scrolled to its end"> |
 
 ## Run it
 
