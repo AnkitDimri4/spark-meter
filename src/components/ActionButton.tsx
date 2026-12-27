@@ -52,7 +52,7 @@ export function ActionButton({ variant, label, onPress }: Props) {
         <InnerStroke box={box} width={1} opacity={0.6} />
       </Artwork>
       <Image source={icon} style={{ width: s(iconSize), height: s(iconSize) }} />
-      <Text allowFontScaling={false} style={type.button}>
+      <Text allowFontScaling={false} style={[type.button, styles.label]}>
         {label}
       </Text>
     </Pressable>
@@ -72,8 +72,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: s(5.43),
+    gap: s(5.7),
     width: s(WIDTH),
   },
+  label: { top: s(0.6) },
   pressed: { opacity: 0.8, transform: [{ scale: 0.98 }] },
 });

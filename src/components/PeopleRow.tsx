@@ -103,7 +103,7 @@ const nameTagOutline = rrect(
 );
 const frosted = (
   <Paint>
-    <Blur blur={2} />
+    <Blur blur={3} />
   </Paint>
 );
 
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
   selected: { width: s(PHOTO.width), height: s(PHOTO.height) },
   selectedName: {
     position: 'absolute',
-    top: s(NAME_TAG_TOP),
+    top: s(NAME_TAG_TOP - 0.63),
     width: s(NAME_TAG.width),
     height: s(NAME_TAG.height),
     alignItems: 'center',
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   other: { width: s(CIRCLE.width), height: s(CIRCLE.height) },
   circle: { ...StyleSheet.absoluteFill, borderRadius: s(CIRCLE.radius), overflow: 'hidden' },
   dim: { ...StyleSheet.absoluteFill, backgroundColor: colors.photoDim },
-  otherName: { position: 'absolute', top: s(79.5), width: '100%', alignItems: 'center' },
+  otherName: { position: 'absolute', top: s(78.6), width: '100%', alignItems: 'center' },
 
   add: { width: s(ADD.width), height: s(ADD.height) },
 });

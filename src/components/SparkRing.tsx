@@ -118,5 +118,5 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   mascot: { position: 'absolute', left: s(12.349), top: s(31.889), width: s(161.248), height: s(161.248) },
-  logs: { position: 'absolute', left: s(49.522), top: s(172), width: s(116.799), height: s(35.849) },
+  logs: { position: 'absolute', left: s(49.25), top: s(171.9), width: s(116.799), height: s(35.849) },
 });

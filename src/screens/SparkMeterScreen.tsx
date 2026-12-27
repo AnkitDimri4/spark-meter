@@ -1,5 +1,5 @@
 import { LinearGradient, RoundedRect } from '@shopify/react-native-skia';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { ActionButton } from '../components/ActionButton';
@@ -22,20 +22,20 @@ const RING_PROGRESS = 0.466;
 
 export function SparkMeterScreen() {
   const [isActive, setIsActive] = useState(false);
-  const { height } = useWindowDimensions();
-  const { title, sparks, mood } = isActive ? active : empty;
+  const state = isActive ? active : empty;
 
   return (
     <View style={styles.screen}>
       <Backdrop />
-      <ScrollView
-        bounces={false}
-        contentInsetAdjustmentBehavior="never"
-        contentContainerStyle={{ minHeight: Math.max(height, s(FRAME.height)) }}
-      >
+      <Page>
         <View style={styles.header}>
-          <View accessible accessibilityRole="header" accessibilityLabel={title.label} style={{ marginTop: s(title.top) }}>
-            <Lettering word={title.word} />
+          <View
+            accessible
+            accessibilityRole="header"
+            accessibilityLabel={state.title.label}
+            style={[styles.title, { left: s(state.title.left), top: s(state.title.top) }]}
+          >
+            <Lettering word={state.title.word} />
           </View>
           <Text allowFontScaling={false} style={[type.caption, styles.caption]}>
             This Week
@@ -43,8 +43,8 @@ export function SparkMeterScreen() {
         </View>
 
         <View style={styles.meter}>
-          <WeekStrip sparks={sparks} />
-          <MoodLine {...mood} />
+          <WeekStrip sparks={state.sparks} />
+          <MoodLine {...state.mood} />
           <SparkRing progress={RING_PROGRESS} onPress={() => setIsActive((current) => !current)} />
           <View style={styles.actions}>
             <ActionButton variant="message" label="A thoughtful text" />
@@ -68,8 +68,21 @@ export function SparkMeterScreen() {
             <TabBar selected="Spark" />
           </View>
         </View>
-      </ScrollView>
+      </Page>
     </View>
+  );
+}
+
+/** Fills the screen, and scrolls only on phones too short for it: iOS blurs what's behind the top of a scroll view. */
+function Page({ children }: { children: ReactNode }) {
+  const { height } = useWindowDimensions();
+
+  if (height >= Math.floor(s(FRAME.height))) return <View style={styles.page}>{children}</View>;
+
+  return (
+    <ScrollView bounces={false} contentInsetAdjustmentBehavior="never" contentContainerStyle={{ height: s(FRAME.height) }}>
+      {children}
+    </ScrollView>
   );
 }
 
@@ -78,14 +91,16 @@ const SHEET_VISIBLE = 215;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
+  page: { flex: 1 },
 
   header: { height: s(139), alignItems: 'center' },
-  caption: { position: 'absolute', bottom: 0 },
+  title: { position: 'absolute' },
+  caption: { position: 'absolute', bottom: s(0.2) },
 
   // Everything below sits 0.5 pt left of the middle in the design.
   meter: { marginTop: s(29), marginLeft: s(-0.93), alignItems: 'center', gap: s(32) },
   actions: { flexDirection: 'row', alignItems: 'flex-start', gap: s(6) },
 
   sheet: { height: s(SHEET_VISIBLE), marginTop: 'auto', paddingTop: s(24), overflow: 'hidden' },
-  tabBar: { position: 'absolute', left: s(44), top: s(141) },
+  tabBar: { position: 'absolute', left: s(44), top: s(140.75) },
 });

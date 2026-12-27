@@ -12,13 +12,13 @@ import { DropShadows, InnerStroke } from './skia/shapes';
 
 /** `shift` is how far the letters sit from the middle of the circle in the design. */
 const days = [
-  { id: 'mon', short: 'M', name: 'Monday', shift: { x: 0.45, y: -0.13 } },
-  { id: 'tue', short: 'Tu', name: 'Tuesday', shift: { x: 0.95, y: -0.13 } },
-  { id: 'wed', short: 'W', name: 'Wednesday', shift: { x: 0.95, y: -0.13 } },
-  { id: 'thu', short: 'Th', name: 'Thursday', shift: { x: -0.14, y: -0.57 } },
-  { id: 'fri', short: 'F', name: 'Friday', shift: { x: 0.45, y: -0.13 } },
-  { id: 'sat', short: 'Sa', name: 'Saturday', shift: { x: 0.23, y: -0.57 } },
-  { id: 'sun', short: 'Su', name: 'Sunday', shift: { x: -0.14, y: -0.57 } },
+  { id: 'mon', short: 'M', name: 'Monday', shift: { x: 0.8, y: -0.6 } },
+  { id: 'tue', short: 'Tu', name: 'Tuesday', shift: { x: 1.2, y: -0.6 } },
+  { id: 'wed', short: 'W', name: 'Wednesday', shift: { x: 1.1, y: -0.6 } },
+  { id: 'thu', short: 'Th', name: 'Thursday', shift: { x: -0.1, y: -1 } },
+  { id: 'fri', short: 'F', name: 'Friday', shift: { x: 0.6, y: -0.6 } },
+  { id: 'sat', short: 'Sa', name: 'Saturday', shift: { x: 0.5, y: -1 } },
+  { id: 'sun', short: 'Su', name: 'Sunday', shift: { x: 0.1, y: -1 } },
 ] as const;
 
 export type DayId = (typeof days)[number]['id'];
