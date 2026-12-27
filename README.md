@@ -25,11 +25,21 @@ The Spark Meter screen from Keefie's Figma file, built in **React Native for iOS
 - **Clean switching.** Both states' words and flames stay loaded, so a tap never shows a stretched word or an empty circle.
 - **Labelled for VoiceOver.** The title, each day, the mood line and every button have a spoken name.
 
+## See it running
+
+<div align="center">
+
+<img src="docs/recording.webp" width="340" alt="The app on the iPhone 16 simulator: opened from Expo Go in the empty state, switched to active, scrolled to the end and back">
+
+The iPhone 16 simulator: Home Screen, Expo Go, empty state, active state, the end of the page and back.
+
+</div>
+
 ## Screenshots
 
-| Empty | Active | End of the page | Moving |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/empty.jpg" width="200" alt="The empty state"> | <img src="docs/active.jpg" width="200" alt="The active state"> | <img src="docs/scrolled.jpg" width="200" alt="The page scrolled to its end"> | <img src="docs/demo.webp" width="200" alt="Switching state and scrolling the page"> |
+| Empty | Active | End of the page |
+|:---:|:---:|:---:|
+| <img src="docs/empty.jpg" width="240" alt="The empty state"> | <img src="docs/active.jpg" width="240" alt="The active state"> | <img src="docs/scrolled.jpg" width="240" alt="The page scrolled to its end"> |
 
 ## Run it
 
@@ -100,7 +110,7 @@ docs/                the pictures in this README
 - **The space at the end of the page is kept.** The page is as long as in Figma's preview, which also keeps the last text clear of the tab bar.
 - **Retro Vintage** ("3 days", "Start Showing Up", "Great !", "Dry", "Sparkeefy") isn't included in the design, so those words are the letter shapes Figma exports. With the font file, [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text.
 - **The glow behind the screen** is an image, because React Native has no match for Figma's noise.
-- **The ring** is filled the same in both states, as in the design. It takes a `progress` from 0 to 1.
+- **The ring** is filled the same in both states (46.6%), because that's how Figma draws it. It would make more sense for it to grow with each day that has a spark: 3 of 7 days is 42.9%, close to the active design, and an empty week would have an empty ring. [`SparkRing`](src/components/SparkRing.tsx) already takes a `progress` from 0 to 1, so it's a small change once the design confirms it.
 - **The status bar** is the phone's own, not a drawing of one.
 - **The scroll view is flipped twice.** iOS blurs what passes under the status bar, which wiped the grain there. React Native only turns that off for an upside-down scroll view, so its parent flips it back.
 - **Other iPhones:** everything scales with the width, and the tab bar stays at the bottom.
