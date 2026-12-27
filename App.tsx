@@ -6,6 +6,7 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { SparkMeterScreen } from './src/screens/SparkMeterScreen';
 
@@ -27,9 +28,9 @@ export default function App() {
   if (!ready) return null;
 
   return (
-    <>
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <StatusBar style="light" />
       <SparkMeterScreen />
-    </>
+    </SafeAreaProvider>
   );
 }

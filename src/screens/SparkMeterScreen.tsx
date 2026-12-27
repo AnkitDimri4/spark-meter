@@ -1,9 +1,9 @@
 import { LinearGradient, RoundedRect } from '@shopify/react-native-skia';
 import { type ReactNode, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text, useAnimatedValue, View } from 'react-native';
 
 import { ActionButton } from '../components/ActionButton';
-import { Backdrop } from '../components/Backdrop';
+import { Backdrop, StatusBarBackdrop } from '../components/Backdrop';
 import { ExploreMore } from '../components/ExploreMore';
 import { Lettering } from '../components/Lettering';
 import { MoodLine } from '../components/MoodLine';
@@ -25,10 +25,11 @@ const RING_PROGRESS = 0.466;
 export function SparkMeterScreen() {
   const [isActive, setIsActive] = useState(false);
   const { title, sparks, mood } = isActive ? active : empty;
+  const scrollY = useAnimatedValue(0);
 
   return (
     <View style={styles.screen}>
-      <Page>
+      <Page scrollY={scrollY}>
         <Backdrop />
         <View style={styles.header}>
           <View
@@ -71,6 +72,7 @@ export function SparkMeterScreen() {
         <ExploreMore {...exploreMore} />
       </Page>
 
+      <StatusBarBackdrop scrollY={scrollY} />
       <View style={styles.tabBar}>
         <TabBar selected="Spark" />
       </View>
@@ -83,18 +85,19 @@ export function SparkMeterScreen() {
  * React Native only turns that off for a scroll view that is upside down. So it's flipped twice: once
  * itself, and once by its parent to put it back.
  */
-function Page({ children }: { children: ReactNode }) {
+function Page({ scrollY, children }: { scrollY: Animated.Value; children: ReactNode }) {
   return (
     <View style={[styles.fill, styles.flipped]}>
-      <ScrollView
+      <Animated.ScrollView
         style={styles.flipped}
         contentContainerStyle={styles.page}
         bounces={false}
         showsVerticalScrollIndicator={false}
         contentInsetAdjustmentBehavior="never"
+        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}
       >
         {children}
-      </ScrollView>
+      </Animated.ScrollView>
     </View>
   );
 }
