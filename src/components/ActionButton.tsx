@@ -2,6 +2,7 @@ import { LinearGradient, RoundedRect } from '@shopify/react-native-skia';
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
+import { colors } from '../theme/colors';
 import { s } from '../theme/scale';
 import { type } from '../theme/type';
 import { Artwork } from './skia/Artwork';
@@ -15,14 +16,14 @@ const variants = {
     iconSize: 22.262,
     iconShift: -0.35,
     height: 42.004,
-    fill: { positions: [0, 0.538, 1], colors: ['#DFC9FF', '#2E0073', '#FFFFFF'] },
+    fill: { positions: [0, 0.538, 1], colors: [colors.buttonEdge, '#2E0073', colors.white] },
   },
   plan: {
     icon: require('../../assets/icons/gift.svg'),
     iconSize: 20.353,
     iconShift: 0,
     height: 40.095,
-    fill: { positions: [0, 0.344, 0.553, 1], colors: ['#DFC9FF', '#643AA3', '#3E0E87', '#FFFFFF'] },
+    fill: { positions: [0, 0.344, 0.553, 1], colors: [colors.buttonEdge, '#643AA3', '#3E0E87', colors.white] },
   },
 } as const;
 
@@ -66,7 +67,7 @@ export function ActionButton({ variant, label, onPress }: Props) {
 
 /** The first one shows through the button, and gives it most of its colour. */
 const glow = [
-  { x: 0, y: 2.542, blur: 5.084, color: '#8535FF' },
+  { x: 0, y: 2.542, blur: 5.084, color: colors.buttonGlow },
   { x: 0, y: 8.897, blur: 8.897, color: 'rgba(255, 151, 238, 0.13)' },
   { x: 0, y: 20.335, blur: 12.71, color: 'rgba(255, 151, 238, 0.08)' },
   { x: 0, y: 36.858, blur: 13.981, color: 'rgba(255, 151, 238, 0.02)' },

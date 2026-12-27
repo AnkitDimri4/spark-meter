@@ -5,27 +5,34 @@ import { colors } from '../theme/colors';
 import { s } from '../theme/scale';
 import { type } from '../theme/type';
 import { Hearts } from './Hearts';
-import { Lettering } from './Lettering';
+import { Lettering, type Word } from './Lettering';
 import { Artwork } from './skia/Artwork';
 
+type Props = {
+  label: string;
+  title: string;
+  /** The last word of the title, in Retro Vintage. */
+  brand: Word;
+  body: string;
+};
+
 /** What you reach by scrolling past the people. */
-export function ExploreMore() {
+export function ExploreMore({ label, title, brand, body }: Props) {
   return (
     <View>
       <Hearts />
       <View style={styles.content}>
         <Tick />
-        <View accessible accessibilityRole="header" accessibilityLabel="Explore more of Sparkeefy" style={styles.title}>
+        <View accessible accessibilityRole="header" accessibilityLabel={label} style={styles.title}>
           <Text allowFontScaling={false} style={[type.title, styles.titleText]}>
-            Explore more of
+            {title}
           </Text>
           <View style={styles.brand}>
-            <Lettering word="sparkeefy" />
+            <Lettering word={brand} />
           </View>
         </View>
         <Text allowFontScaling={false} style={[type.body, styles.body]}>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
-          magna aliqua.
+          {body}
         </Text>
       </View>
     </View>

@@ -35,7 +35,7 @@ export function TabBar({ selected }: { selected: TabName }) {
     <View accessibilityRole="tablist" style={styles.bar}>
       <BlurView intensity={20} tint="systemUltraThinMaterialDark" style={styles.glass} />
       <Artwork {...BAR} bleed={8}>
-        <DropShadows box={BAR} shadows={[{ x: 0, y: 3, blur: 4, color: 'rgba(0, 0, 0, 0.3)' }]} />
+        <DropShadows box={BAR} shadows={[{ x: 0, y: 3, blur: 4, color: colors.tabShadow }]} />
         <RoundedRect x={0} y={0} width={BAR.width} height={BAR.height} r={BAR.radius}>
           <LinearGradient start={{ x: 0, y: 0 }} end={{ x: 0, y: BAR.height }} {...glass} />
         </RoundedRect>
