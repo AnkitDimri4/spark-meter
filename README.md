@@ -110,19 +110,37 @@ docs/                the pictures, the clips and a page for each suggestion
 
 ## My suggestions
 
-The app is built the same as the two designs in Figma. These are only suggestions, and none of them is built. Each one has a page with its clip.
+The app is built the same as the two designs in Figma. These are only ideas, and none of them is built.
 
-1. **[Figma's preview](docs/suggestions/1-figma-preview.md):** start it on the empty state, and take the leftover layers out of the frames. Now it opens on the "Spark Meter" label and scrolls up into empty space. Neither is part of the two designs, so they aren't in the app.
-2. **[The Retro Vintage font](docs/suggestions/2-font.md):** share the font file, so the title can show any number of days. Now the app uses the exact letter shapes from Figma, which only cover the words in the design.
-3. **[The ring](docs/suggestions/3-ring.md):** let it grow with each day that has a spark. Now it has the same fill in both states, as in Figma.
+<table>
+  <tr>
+    <th width="33%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.&nbsp;Figma's&nbsp;preview&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th width="33%">&nbsp;&nbsp;2.&nbsp;Retro&nbsp;Vintage&nbsp;font&nbsp;&nbsp;</th>
+    <th width="33%">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.&nbsp;The&nbsp;ring&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/suggestions/1-figma-preview.md"><img src="docs/note-space.webp" width="250" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app, the same as the design"></a></td>
+    <td align="center"><a href="docs/suggestions/2-font.md"><img src="docs/note-font.webp" width="250" alt="The words in the app look the same as Figma. In a demo without the font file, 4 days falls back to a plain font"></a></td>
+    <td align="center"><a href="docs/suggestions/3-ring.md"><img src="docs/note-ring.webp" width="250" alt="In the app the ring has the same fill in both states, as in Figma. In a demo of the suggestion it grows from an empty week to 7 of 7 days"></a></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>In Figma now</b><br>The preview opens on the "Spark Meter" label and scrolls up into empty space.</td>
+    <td valign="top"><b>In Figma now</b><br>The font isn't in the file, so the app uses its exact letter shapes for the words in the design.</td>
+    <td valign="top"><b>In Figma now</b><br>The ring has the same fill in both states, and so does the app.</td>
+  </tr>
+  <tr>
+    <td valign="top"><b>My suggestion</b><br>Start it on the empty state, and take the leftover layers out of the frames.</td>
+    <td valign="top"><b>My suggestion</b><br>Share the font file, so the title can show any number of days.</td>
+    <td valign="top"><b>My suggestion</b><br>Let it grow with each day that has a spark.</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/suggestions/1-figma-preview.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: Figma's preview"></a></td>
+    <td align="center"><a href="docs/suggestions/2-font.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: Retro Vintage font"></a></td>
+    <td align="center"><a href="docs/suggestions/3-ring.md"><img src="docs/icons/details.svg" width="132" height="44" alt="Details: The ring"></a></td>
+  </tr>
+</table>
 
-<p align="center">
-  <a href="docs/suggestions/1-figma-preview.md"><img src="docs/note-space.webp" width="250" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app, the same as the design"></a>
-  <a href="docs/suggestions/2-font.md"><img src="docs/note-font.webp" width="250" alt="The words in the app look the same as Figma. In a demo without the font file, 4 days falls back to a plain font"></a>
-  <a href="docs/suggestions/3-ring.md"><img src="docs/note-ring.webp" width="250" alt="In the app the ring has the same fill in both states, as in Figma. In a demo of the suggestion it grows from an empty week to 7 of 7 days"></a>
-</p>
-
-The growing ring and "4 days" in the clips are demos, not in the app.
+The "Spark Meter" label and the empty space aren't part of the two designs, so they aren't in the app. The growing ring and "4 days" in the clips are demos.
 
 ## Choices worth knowing
 
