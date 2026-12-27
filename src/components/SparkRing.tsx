@@ -2,9 +2,18 @@ import { LinearGradient, Path, RoundedRect, Shadow, SweepGradient } from '@shopi
 import { Image } from 'expo-image';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { colors } from '../theme/colors';
 import { s } from '../theme/scale';
 import { Artwork } from './skia/Artwork';
-import { GRADIENT_CENTER, GRADIENT_END, GRADIENT_START, gradientMatrix, RIM_POSITIONS, RIM_TRANSFORM } from './skia/gradient';
+import {
+  GRADIENT_CENTER,
+  GRADIENT_END,
+  GRADIENT_START,
+  gradientMatrix,
+  RIM_POSITIONS,
+  RIM_TRANSFORM,
+  rimColors,
+} from './skia/gradient';
 import { DropShadows, InnerStroke } from './skia/shapes';
 
 const SIZE = { width: 216.029, height: 215.475 };
@@ -66,7 +75,7 @@ function ArcArtwork({ progress }: { progress: number }) {
           end={GRADIENT_END}
           matrix={gradientMatrix([[0.078, 1.011, -0.041], [-1.011, 0.077, 1.028]], SIZE.width, SIZE.height)}
           positions={[0, 0.5, 1]}
-          colors={['#8F46FF', '#B686FF', '#FFFFFF']}
+          colors={['#8F46FF', '#B686FF', colors.white]}
         />
         <Shadow dx={0} dy={2.787} blur={4.83} color="rgba(0, 0, 0, 0.36)" />
       </Path>
@@ -92,18 +101,7 @@ const discShadows = [
   { x: 0, y: 0, blur: 16.026, spread: 8.36, color: 'rgba(0, 0, 0, 0.14)' },
 ];
 
-const discRim = [
-  'rgba(108, 108, 108, 0.5)',
-  'rgba(64, 64, 64, 0.5)',
-  'rgba(64, 64, 64, 0.35)',
-  'rgba(255, 255, 255, 0.5)',
-  'rgba(255, 255, 255, 0.5)',
-  'rgba(64, 64, 64, 0.35)',
-  'rgba(249, 249, 249, 1)',
-  'rgba(255, 255, 255, 0.5)',
-  'rgba(249, 249, 249, 0.5)',
-  'rgba(108, 108, 108, 0.5)',
-];
+const discRim = rimColors({ grey: 'rgba(249, 249, 249, 1)' });
 
 const styles = StyleSheet.create({
   ring: { width: s(SIZE.width), height: s(SIZE.height) },

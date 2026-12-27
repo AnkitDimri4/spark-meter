@@ -20,9 +20,11 @@ const heart = Skia.Path.MakeFromSVGString(
 )!;
 const HEART = { width: 8.205, height: 8.18 };
 
+const SMALL = { width: 8.2, height: 8.18, color: 'rgba(234, 82, 158, 0.3)' };
+
 const hearts = [
-  { x: 311.33, y: 36.45, turn: 45.95, width: 8.2, height: 8.18, color: 'rgba(234, 82, 158, 0.3)' },
-  { x: 312.44, y: 19.43, turn: 10.78, width: 8.2, height: 8.18, color: 'rgba(234, 82, 158, 0.3)' },
+  { x: 311.33, y: 36.45, turn: 45.95, ...SMALL },
+  { x: 312.44, y: 19.43, turn: 10.78, ...SMALL },
   { x: 333.07, y: 26.31, turn: 18.5, width: 13.83, height: 13.78, color: 'rgba(238, 102, 170, 0.27)' },
   { x: 362.7, y: 31.9, turn: 42.09, width: 16.73, height: 17.74, color: 'rgba(238, 102, 170, 0.158)' },
   { x: 354.89, y: 6.53, turn: 19.72, width: 17.47, height: 17.42, color: 'rgba(238, 101, 170, 0.326)' },

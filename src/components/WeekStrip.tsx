@@ -7,7 +7,7 @@ import { s } from '../theme/scale';
 import { type } from '../theme/type';
 import { FrostedGlow } from './Backdrop';
 import { Artwork } from './skia/Artwork';
-import { GRADIENT_CENTER, gradientMatrix, RIM_POSITIONS, RIM_TRANSFORM } from './skia/gradient';
+import { GRADIENT_CENTER, gradientMatrix, RIM_POSITIONS, RIM_TRANSFORM, rimColors } from './skia/gradient';
 import { DropShadows, InnerStroke } from './skia/shapes';
 
 /** `shift` is how far the letters sit from the middle of the circle in the design. */
@@ -92,18 +92,7 @@ const haze = [
   { x: -27, y: 66, blur: 29, color: 'rgba(145, 145, 145, 0.01)' },
 ];
 
-const pillRim = [
-  'rgba(108, 108, 108, 0.5)',
-  'rgba(64, 64, 64, 0.5)',
-  'rgba(64, 64, 64, 0.35)',
-  'rgba(255, 255, 255, 1)',
-  'rgba(255, 255, 255, 0.5)',
-  'rgba(64, 64, 64, 0.35)',
-  'rgba(249, 249, 249, 0.68)',
-  'rgba(255, 255, 255, 1)',
-  'rgba(249, 249, 249, 0.5)',
-  'rgba(108, 108, 108, 0.5)',
-];
+const pillRim = rimColors({ grey: 'rgba(249, 249, 249, 0.68)', bright: colors.white });
 
 const styles = StyleSheet.create({
   pill: {

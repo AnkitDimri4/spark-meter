@@ -97,7 +97,8 @@ src/
 ├── screens/
 │   ├── SparkMeterScreen.tsx    the screen and its scrolling page
 │   ├── sparkMeterStates.ts     what changes between empty and active
-│   └── people.ts               the people in the row
+│   ├── people.ts               the people in the row
+│   └── exploreMore.ts          the words at the end of the page
 ├── components/                 the parts of the screen, one file each
 │   └── skia/                   small drawing helpers
 └── theme/                      colours, type and scale

@@ -72,7 +72,7 @@ function SelectedPerson({ name, photo }: Pick<Person, 'name' | 'photo'>) {
       style={styles.selected}
     >
       <Artwork width={PHOTO.width} height={NAME_TAG_TOP + NAME_TAG.height} bleed={4}>
-        <Path path={photoOutline} transform={[{ translateY: 1.244 }]} color="rgba(0, 0, 0, 0.2)">
+        <Path path={photoOutline} transform={[{ translateY: 1.244 }]} color={colors.photoShadow}>
           <BlurMask blur={0.622} style="normal" />
         </Path>
         {picture}
@@ -117,7 +117,7 @@ function OtherPerson({ name, photo, crop, nameShift }: Person) {
       style={({ pressed }) => [styles.other, pressed && styles.pressed]}
     >
       <Artwork {...CIRCLE} bleed={4}>
-        <DropShadows box={CIRCLE} shadows={[{ x: 0, y: 1.4, blur: 1.4, color: 'rgba(0, 0, 0, 0.2)' }]} />
+        <DropShadows box={CIRCLE} shadows={[{ x: 0, y: 1.4, blur: 1.4, color: colors.photoShadow }]} />
       </Artwork>
       <View style={styles.circle}>
         <Image
@@ -152,12 +152,12 @@ function AddPerson() {
             start={GRADIENT_START}
             end={GRADIENT_END}
             matrix={gradientMatrix([[0.411, 0.883, -0.185], [-0.883, 0.411, 0.728]], ADD.width, ADD.height)}
-            colors={['#797979', '#000000']}
+            colors={['#797979', colors.black]}
           />
         </Circle>
         <GlassEdge box={ADD} strength={0.55} />
         <Path path="M 37.34 26.81 V 47.87 M 26.81 37.34 H 47.87" style="stroke" strokeWidth={4.607} strokeCap="round">
-          <LinearGradient start={{ x: 0, y: 26.81 }} end={{ x: 0, y: 47.87 }} colors={['#FFFFFF', '#BD92FF']} />
+          <LinearGradient start={{ x: 0, y: 26.81 }} end={{ x: 0, y: 47.87 }} colors={[colors.white, '#BD92FF']} />
         </Path>
       </Artwork>
     </Pressable>

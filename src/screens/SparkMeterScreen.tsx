@@ -15,6 +15,7 @@ import { WeekStrip } from '../components/WeekStrip';
 import { colors } from '../theme/colors';
 import { s } from '../theme/scale';
 import { type } from '../theme/type';
+import { exploreMore } from './exploreMore';
 import { others, selected } from './people';
 import { active, empty } from './sparkMeterStates';
 
@@ -67,7 +68,7 @@ export function SparkMeterScreen() {
           <PeopleRow selected={selected} others={others} />
         </View>
 
-        <ExploreMore />
+        <ExploreMore {...exploreMore} />
       </Page>
 
       <View style={styles.tabBar}>
