@@ -104,19 +104,28 @@ docs/                the pictures in this README
 - **One screen, two sets of data.** The states share every component. Only the title, the days with a spark and the mood change, in [`sparkMeterStates.ts`](src/screens/sparkMeterStates.ts).
 - **Sizes are Figma's own numbers.** `s(24)` means 24 in Figma, scaled to the width of the phone, so any value can be checked against the file.
 
+## What Figma shows, and what I built
+
+| | In Figma | In this app | My suggestion |
+|---|---|---|---|
+| **First screen** | Preview opens on the "Spark Meter" label alone, because the file has no start point | Opens on the empty state | Set the empty state as the start point |
+| **Above the title** | Both states scroll up into empty space, because leftover layers (a "COLOR PALATTE" title and nine screenshots) sit above and to the right of each frame | Starts at the title, where the frame does | Move those layers out of the frames |
+| **Empty to active** | Nothing links the two designs, so the arrow keys move between them | Tap the mascot | In the full app, let the week's sparks decide |
+| **Retro Vintage font** | Used for "3 days", "Start Showing Up", "Great !", "Dry" and "Sparkeefy", but not included in the file | The letter shapes Figma exports, so only those words | Share the font file: [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text and the title can show any number of days |
+| **The ring** | Filled the same in both states (46.6%) | The same as Figma | Let it grow with each day that has a spark. 3 of 7 days is 42.9%, close to the active design, and an empty week has an empty ring. [`SparkRing`](src/components/SparkRing.tsx) already takes a `progress` from 0 to 1 |
+
+The same points as short clips:
+
+| 1. Figma, its preview, and the app | 2. The Retro Vintage font | 3. The ring |
+|:---:|:---:|:---:|
+| <img src="docs/note-space.webp" width="270" alt="The Figma file, then its preview opening on a label and scrolling up into empty space, then the app opening at the title"> | <img src="docs/note-font.webp" width="270" alt="The words in the design look the same as Figma. Without the font file, 4 days falls back to a plain font"> | <img src="docs/note-ring.webp" width="270" alt="Now the ring has the same fill in both states. In the suggestion it grows from an empty week to 7 of 7 days"> |
+
+The growing ring and "4 days" come from a demo copy, not from this code.
+
 ## Choices worth knowing
 
-Three of them as short clips. The growing ring and "4 days" come from a demo copy, not from this code.
-
-| Space above the title | The Retro Vintage font | The ring: a suggestion |
-|:---:|:---:|:---:|
-| <img src="docs/note-space.webp" width="270" alt="Figma's preview scrolls up into empty space, while the app stays at the title"> | <img src="docs/note-font.webp" width="270" alt="The words in the design look the same as Figma. Without the font file, 4 days falls back to a plain font"> | <img src="docs/note-ring.webp" width="270" alt="Now the ring has the same fill in both states. In the suggestion it grows from an empty week to 7 of 7 days"> |
-
-- **The space above the title in Figma's preview isn't part of the screen.** The preview can be scrolled up into an empty area, because leftover reference layers (a "COLOR PALATTE" title and nine screenshots) sit above and to the right of the frame. The app starts at the title, where the frame does.
 - **The space at the end of the page is kept.** The page is as long as in Figma's preview, which also keeps the last text clear of the tab bar.
-- **Retro Vintage** ("3 days", "Start Showing Up", "Great !", "Dry", "Sparkeefy") isn't included in the design, so those words are the letter shapes Figma exports. With the font file, [`Lettering.tsx`](src/components/Lettering.tsx) becomes plain text.
 - **The glow behind the screen** is an image, because React Native has no match for Figma's noise.
-- **The ring** is filled the same in both states (46.6%), because that's how Figma draws it. It would make more sense for it to grow with each day that has a spark: 3 of 7 days is 42.9%, close to the active design, and an empty week would have an empty ring. [`SparkRing`](src/components/SparkRing.tsx) already takes a `progress` from 0 to 1, so it's a small change once the design confirms it.
 - **The status bar** is the phone's own, not a drawing of one.
 - **The scroll view is flipped twice.** iOS blurs what passes under the status bar, which wiped the grain there. React Native only turns that off for an upside-down scroll view, so its parent flips it back.
 - **Other iPhones:** everything scales with the width, and the tab bar stays at the bottom.
