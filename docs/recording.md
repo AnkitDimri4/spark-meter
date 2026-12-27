@@ -8,6 +8,8 @@ The Spark Meter screen on the iPhone 16 simulator: Home Screen, Expo Go, empty s
 
 Tapping the mascot switches between the two states.
 
+At the end of the page, the buttons run into the clock and battery, as they do in Figma's preview. [My suggestion](suggestions/4-clock.md) keeps the clock and battery clear.
+
 ---
 
 <p align="center">
