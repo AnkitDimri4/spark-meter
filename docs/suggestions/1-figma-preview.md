@@ -12,4 +12,7 @@ The app is built the same as the two designs. The label and the empty space aren
 
 ---
 
-**1. Figma's preview** · [2. The font](2-font.md) · [3. The ring](3-ring.md) · [Back to the project](../../README.md)
+<p align="center">
+  <a href="../../README.md" title="Back to the project"><img src="../icons/home.svg" width="44" height="44" alt="Back to the project"></a>
+  <a href="2-font.md" title="Next: The Retro Vintage font"><img src="../icons/next.svg" width="132" height="44" alt="Next: The Retro Vintage font"></a>
+</p>
